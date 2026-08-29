@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Interaktif: Hakikat Sains & Metode Ilmiah</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                            950: '#172554',
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-500 selection:text-white pb-12">
+
+    <!-- Progress Bar Section Floating Top -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-slate-200/80">
+        <div class="flex items-center justify-between px-4 py-2.5 max-w-7xl mx-auto text-xs sm:text-sm">
+            <div class="flex items-center gap-3 font-bold text-brand-900">
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden text-slate-600 hover:text-brand-600 focus:outline-none p-1">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+                <div class="flex items-center gap-2">
+                    <span class="p-1.5 bg-brand-100 text-brand-600 rounded-lg">
+                        <i class="fa-solid fa-flask-vial text-base"></i>
+                    </span>
+                    <span class="hidden sm:inline">Modul Sains Interaktif SMP</span>
+                    <span class="sm:hidden">Sains & Metode Ilmiah</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-3">
+                <div class="flex items-center gap-2">
+                    <span id="progress-text" class="text-slate-600 font-bold text-xs">0% Selesai</span>
+                    <div class="w-20 sm:w-44 bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="bg-gradient-to-r from-brand-600 to-emerald-500 h-full w-0 transition-all duration-300"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Sidebar Menu -->
+    <div id="mobile-drawer" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden lg:hidden transition-opacity">
+        <div class="w-72 bg-white h-full shadow-2xl p-4 overflow-y-auto space-y-4">
+            <div class="flex justify-between items-center border-b pb-3 border-slate-100">
+                <span class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-compass text-brand-600"></i> Navigasi Materi
+                </span>
+                <button onclick="toggleMobileMenu()" class="text-slate-400 hover:text-slate-700">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <nav class="space-y-1 text-xs font-semibold" id="mobile-sidebar-menu">
+                <!-- Links injected via JS / template -->
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Container with Layout Sidebar + Content -->
+    <div class="pt-16 flex flex-1 max-w-7xl w-full mx-auto px-2 sm:px-4">
+
+        <!-- Navigation Sidebar (Desktop) -->
+        <aside class="hidden lg:block w-72 p-4 sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto border-r border-slate-200/80 bg-white/50 backdrop-blur rounded-2xl my-2">
+            <h3 class="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider mb-3 px-3">Daftar Modul Belajar</h3>
+            <nav class="space-y-1 text-xs font-semibold" id="desktop-sidebar-menu">
+                <a href="#hero" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition"><i class="fa-solid fa-rocket text-brand-500 w-4"></i> 1. Pembuka</a>
+                <a href="#apersepsi" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition"><i class="fa-solid fa-lightbulb text-amber-500 w-4"></i> 2. Apersepsi</a>
+                <a href="#materi1" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition"><i class="fa-solid fa-atom text-brand-500 w-4"></i> 3. Hakikat Sains</a>
+                <a href="#materi2" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition"><i class="fa-solid fa-book-bookmark text-indigo-500 w-4"></i> 4. Sains sebagai Produk</a>
+                <a href="#materi3" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition"><i class="fa-solid fa-diagram-project text-teal-500 w-4"></i> 5. Sains sebagai Proses</a>
+                <a href="#materi4" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition"><i class="fa-solid fa-heart-pulse text-rose-500 w-4"></i> 6. Sains sebagai Sikap</a>
+                <a href="#materi5" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition"><i class="fa-solid fa-microscope text-brand-600 w-4"></i> 7. Tahap Metode Ilmiah</a>
+                <a href="#materi6" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition"><i class="fa-solid fa-sliders text-emerald-600 w-4"></i> 8. Variabel Penelitian</a>
+                <a href="#materi7" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition"><i class="fa-solid fa-brain text-purple-500 w-4"></i> 9. Hipotesis Ilmiah</a>
+                <a href="#materi8" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition"><i class="fa-solid fa-vial-circle-check text-cyan-600 w-4"></i> 10. Eksperimen & Data</a>
+                <a href="#materi9" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition"><i class="fa-solid fa-triangle-exclamation text-amber-600 w-4"></i> 11. Keselamatan Lab</a>
+                <a href="#materi10" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition"><i class="fa-solid fa-house-laptop text-emerald-600 w-4"></i> 12. Penerapan Sehari-hari</a>
+                <a href="#evaluasi" class="sidebar-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition"><i class="fa-solid fa-award text-amber-500 w-4"></i> 13. Evaluasi (20 Soal)</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 p-3 sm:p-6 space-y-12 max-w-4xl mx-auto w-full">
+
+            <!-- SECTION 1: HERO / HALAMAN PEMBUKA -->
+            <section id="hero" class="scroll-mt-20 bg-gradient-to-br from-brand-900 via-brand-800 to-slate-900 text-white rounded-3xl p-6 sm:p-10 shadow-xl relative overflow-hidden border border-brand-700">
+                <div class="absolute -right-12 -top-12 w-64 h-64 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -left-12 -bottom-12 w-64 h-64 bg-brand-500/20 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="relative z-10 space-y-6">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center gap-1.5 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-3 py-1 rounded-full text-xs font-semibold tracking-wide">
+                            <i class="fa-solid fa-graduation-cap"></i> Modul Digital IPA SMP/MTs Kelas VII
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 bg-brand-500/20 text-brand-200 border border-brand-500/30 px-3 py-1 rounded-full text-xs font-semibold">
+                            <i class="fa-solid fa-clock"></i> Estimasi Waktu: 45 Menit
+                        </span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                        Hakikat Sains <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">& Metode Ilmiah</span>
+                    </h1>
+                    
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+                        Pernahkah kamu penasaran bagaimana ilmuwan menemukan vaksin, memprediksi cuaca, atau menciptakan teknologi canggih? Semua dimulai dari **rasa ingin tahu** dan **cara kerja ilmiah yang terstruktur**. Yuk, kita bongkar rahasia para ilmuwan di modul interaktif ini!
+                    </p>
+                    
+                    <!-- Pertanyaan Pemantik Card -->
+                    <div class="bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/15 space-y-2">
+                        <div class="flex items-center gap-2 text-amber-300 font-bold text-sm">
+                            <i class="fa-solid fa-circle-question text-lg"></i>
+                            <span>Pertanyaan Pemantik Berpikir Kritis:</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-100 italic leading-relaxed">
+                            “Mengapa kita bisa yakin bahwa Bumi mengelilingi Matahari atau air mendidih pada suhu 100°C? Mengapa pengetahuan sains dianggap dapat dipercaya dan tidak sama dengan sekadar gosip atau mitos?”
+                        </p>
+                    </div>
+
+                    <div class="pt-2 flex flex-wrap gap-4 items-center">
+                        <a href="#apersepsi" class="inline-flex items-center gap-2.5 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold px-6 py-3.5 rounded-2xl shadow-lg hover:shadow-emerald-500/25 transition transform hover:-translate-y-0.5 text-sm">
+                            <span>Mulai Petualangan Sains</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: APERSEPSI -->
+            <section id="apersepsi" class="scroll-mt-20 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-6">
+                <div class="flex items-center gap-3">
+                    <div class="p-3 bg-amber-100 text-amber-600 rounded-2xl">
+                        <i class="fa-solid fa-lightbulb text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-extrabold text-slate-400 uppercase tracking-wider">Tahap 2</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Apersepsi: Mengamati Fenomena di Sekitar</h2>
+                    </div>
+                </div>
+
+                <!-- Scenario Card -->
+                <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-5 space-y-3">
+                    <h3 class="font-bold text-amber-900 flex items-center gap-2 text-sm sm:text-base">
+                        <i class="fa-solid fa-seedling text-emerald-600"></i> Studi Kasus Pembuka: Misteri Tanaman Cabai Budi
+                    </h3>
+                    <p class="text-slate-700 text-xs sm:text-sm leading-relaxed">
+                        Budi memiliki dua pot tanaman cabai dengan ukuran yang sama. Pot A ia letakkan di halaman rumah yang mendapatkan sinar matahari terang. Pot B ia letakkan di dalam kamar yang gelap. Setelah 7 hari, Budi mendapati tanaman di pot A tumbuh hijau, kokoh, dan berdaun lebat. Sedangkan tanaman di pot B tumbuh tinggi meliuk, batangnya pucat kekuningan, dan layu.
+                    </p>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="font-bold text-slate-800 text-sm">Ayo Berpikir Kritis! Klik untuk menguji analisismu:</h4>
+                    
+                    <div class="space-y-3">
+                        <div class="p-4 rounded-xl border border-slate-200 hover:border-brand-300 transition bg-slate-50">
+                            <p class="font-semibold text-slate-800 text-xs sm:text-sm">1. Bagaimana cara memastikan bahwa perbedaan pertumbuhan tersebut benar-benar disebabkan oleh sinar matahari?</p>
+                            <button onclick="toggleAnswer('ans1')" class="mt-2 text-xs font-bold text-brand-600 hover:text-brand-800 flex items-center gap-1.5">
+                                <i class="fa-solid fa-key"></i> <span>Tampilkan Kunci Jawaban</span> <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                            </button>
+                            <div id="ans1" class="hidden mt-3 text-xs text-slate-700 bg-emerald-50 p-3.5 rounded-xl border border-emerald-200 leading-relaxed">
+                                <strong>Kunci Jawaban:</strong> Kita harus mengontrol semua kondisi lain agar <strong>sama persis</strong> (jenis tanah, ukuran pot, jumlah air penyiraman, dan jenis benih). Satu-satunya hal yang dibedakan HANYA intensitas sinar matahari!
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl border border-slate-200 hover:border-brand-300 transition bg-slate-50">
+                            <p class="font-semibold text-slate-800 text-xs sm:text-sm">2. Apakah cukup hanya mengamati 1 biji tanaman pada masing-masing pot untuk mengambil kesimpulan ilmiah?</p>
+                            <button onclick="toggleAnswer('ans2')" class="mt-2 text-xs font-bold text-brand-600 hover:text-brand-800 flex items-center gap-1.5">
+                                <i class="fa-solid fa-key"></i> <span>Tampilkan Kunci Jawaban</span> <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                            </button>
+                            <div id="ans2" class="hidden mt-3 text-xs text-slate-700 bg-emerald-50 p-3.5 rounded-xl border border-emerald-200 leading-relaxed">
+                                <strong>Kunci Jawaban:</strong> <em>Tidak cukup!</em> Pengamatan 1 sampel bisa saja terpengaruh faktor kebetulan (misal benihnya cacat). Dalam metode ilmiah, eksperimen harus menggunakan beberapa sampel dan diulang untuk memastikan keakuratan data.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: MATERI 1 - HAKIKAT SAINS -->
+            <section id="materi1" class="scroll-mt-20 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-6">
+                <div class="flex items-center gap-3">
+                    <div class="p-3 bg-brand-100 text-brand-600 rounded-2xl">
+                        <i class="fa-solid fa-atom text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-extrabold text-slate-400 uppercase tracking-wider">Tahap 3</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Materi 1: Apa itu Sains & Hakikatnya?</h2>
+                    </div>
+                </div>
+
+                <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                    Sains berasal dari kata Latin <em>scientia</em> yang berarti "pengetahuan". Namun, sains bukan sekadar menghafal fakta di buku teks! <span class="font-bold text-brand-700">Sains (IPA)</span> adalah metode sistematis untuk mempelajari alam semesta melalui pengamatan, penelitian, dan pembuktian rasional.
+                </p>
+
+                <!-- 3 Dimensi Utama Sains Interactive Cards -->
+                <div class="space-y-4">
+                    <h3 class="font-bold text-slate-800 text-sm sm:text-base">Tiga Dimensi Utuh Hakikat Sains:</h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- Card Produk -->
+                        <div class="p-5 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 hover:shadow-md transition space-y-3">
+                            <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-base shadow-sm">
+                                <i class="fa-solid fa-boxes-packing"></i>
+                            </div>
+                            <h4 class="font-bold text-blue-900 text-sm">1. Sains sebagai PRODUK</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Kumpulan pengetahuan terorganisir yang dihasilkan oleh para ilmuwan dari waktu ke waktu.
+                            </p>
+                            <div class="pt-1">
+                                <span class="inline-block text-[11px] font-bold bg-blue-100 text-blue-800 px-2.5 py-1 rounded-lg">
+                                    Fakta, Konsep, Hukum, Teori
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Card Proses -->
+                        <div class="p-5 rounded-2xl bg-gradient-to-br from-teal-50 to-emerald-50 border border-teal-200 hover:shadow-md transition space-y-3">
+                            <div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center font-bold text-base shadow-sm">
+                                <i class="fa-solid fa-gears"></i>
+                            </div>
+                            <h4 class="font-bold text-teal-900 text-sm">2. Sains sebagai PROSES</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Cara kerja atau keterampilan terstruktur untuk menyelidiki dan memecahkan misteri alam.
+                            </p>
+                            <div class="pt-1">
+                                <span class="inline-block text-[11px] font-bold bg-teal-100 text-teal-800 px-2.5 py-1 rounded-lg">
+                                    Observasi, Eksperimen, Ukur
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Card Sikap -->
+                        <div class="p-5 rounded-2xl bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-200 hover:shadow-md transition space-y-3">
+                            <div class="w-10 h-10 rounded-xl bg-purple-600 text-white flex items-center justify-center font-bold text-base shadow-sm">
+                                <i class="fa-solid fa-heart"></i>
+                            </div>
+                            <h4 class="font-bold text-purple-900 text-sm">3. Sains sebagai SIKAP</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Perilaku mental dan etika ilmuwan saat mengumpulkan data dan menarik kesimpulan.
+                            </p>
+                            <div class="pt-1">
+                                <span class="inline-block text-[11px] font-bold bg-purple-100 text-purple-800 px-2.5 py-1 rounded-lg">
+                                    Jujur, Rasa Ingin Tahu, Objektif
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: MATERI 2 - SAINS SEBAGAI PRODUK -->
+            <section id="materi2" class="scroll-mt-20 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-6">
+                <div class="flex items-center gap-3">
+                    <div class="p-3 bg-indigo-100 text-indigo-600 rounded-2xl">
+                        <i class="fa-solid fa-book-bookmark text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-extrabold text-slate-400 uppercase tracking-wider">Tahap 4</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Materi 2: Memahami Hirarki Produk Sains</h2>
+                    </div>
+                </div>
+
+                <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                    Produk sains tidak berdiri tunggal. Produk sains terbagi menjadi 5 hierarki dari yang spesifik hingga generalisasi komprehensif:
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-2">
+                        <span class="text-[11px] font-extrabold text-indigo-700 bg-indigo-100 px-2.5 py-0.5 rounded-md uppercase">1. FAKTA</span>
+                        <h4 class="font-bold text-slate-800 text-sm">Pengamatan Spesifik yang Nyata</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">Pernyataan objektif yang dikonfirmasi langsung melalui indra/alat ukur.</p>
+                        <p class="text-xs text-emerald-700 font-medium italic bg-emerald-50 p-2 rounded-lg border border-emerald-100">📌 Contoh: Air murni mendidih pada suhu 100°C di tekanan 1 atm.</p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-2">
+                        <span class="text-[11px] font-extrabold text-indigo-700 bg-indigo-100 px-2.5 py-0.5 rounded-md uppercase">2. KONSEP</span>
+                        <h4 class="font-bold text-slate-800 text-sm">Abstraksi / Gagasan Utama</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">Pengelompokan atau ide umum yang menghubungkan beberapa fakta terkait.</p>
+                        <p class="text-xs text-emerald-700 font-medium italic bg-emerald-50 p-2 rounded-lg border border-emerald-100">📌 Contoh: Fotosintesis, Wujud Zat, Kalor, Habitat.</p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-2">
+                        <span class="text-[11px] font-extrabold text-indigo-700 bg-indigo-100 px-2.5 py-0.5 rounded-md uppercase">3. PRINSIP</span>
+                        <h4 class="font-bold text-slate-800 text-sm">Hubungan Antar Konsep</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">Aturan sebab-akibat yang menghubungkan dua konsep atau lebih.</p>
+                        <p class="text-xs text-emerald-700 font-medium italic bg-emerald-50 p-2 rounded-lg border border-emerald-100">📌 Contoh: Benda padat jika dipanaskan akan memuai.</p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-2">
+                        <span class="text-[11px] font-extrabold text-indigo-700 bg-indigo-100 px-2.5 py-0.5 rounded-md uppercase">4. HUKUM SAINS</span>
+                        <h4 class="font-bold text-slate-800 text-sm">Deskripsi Pola Alam (Matematis)</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">Pernyataan singkat menguraikan <em>apa</em> yang terjadi di alam secara konsisten.</p>
+                        <p class="text-xs text-emerald-700 font-medium italic bg-emerald-50 p-2 rounded-lg border border-emerald-100">📌 Contoh: Hukum Gravitasi Newton (F = G·m1·m2/r²).</p>
+                    </div>
+                </div>
+
+                <!-- Theory vs Law Deep Dive -->
+                <div class="p-5 bg-gradient-to-r from-indigo-900 to-brand-950 text-white rounded-2xl space-y-3">
+                    <div class="flex items-center gap-2 text-amber-300 font-bold text-sm">
+                        <i class="fa-solid fa-lightbulb"></i> Mitos Sains: Teori bukanlah sekadar "Dugaan Sementara"!
+                    </div>
+                    <p class="text-xs text-slate-200 leading-relaxed">
+                        Di percakapan sehari-hari, kata "teori" bermakna tebakan. Namun dalam sains, <span class="text-emerald-300 font-bold">Teori Ilmiah</span> adalah penjelasan terlengkap dan teruji secara luas tentang <strong>MENGAPA</strong> suatu hukum/fenomena dapat terjadi (Contoh: <em>Teori Sel, Teori Atom, Teori Tektonik Lempeng</em>). Teori tidak pernah "naik tingkat" menjadi hukum, melainkan menjelaskan dasar mekanismenya!
+                    </p>
+                </div>
+
+                <!-- Interactive Mini Game: Klasifikasi Produk Sains -->
+                <div class="p-5 border border-slate-200 rounded-2xl bg-slate-50 space-y-3">
+                    <h4 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-gamepad text-indigo-600"></i> Kuis Singkat Interaktif: Tentukan Produk Sains!
+                    </h4>
+                    <p class="text-xs text-slate-600">
+                        Manakah kategori produk sains untuk pernyataan berikut: <br>
+                        <span class="font-bold text-slate-800 italic">"Massa jenis aluminium adalah 2,7 g/cm³."</span>
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-2 pt-1" id="quiz-produk-opts">
+                        <button onclick="checkQuizProduk('fakta')" class="px-3.5 py-1.5 text-xs font-bold bg-white border border-slate-300 rounded-xl hover:bg-indigo-50 hover:border-indigo-400 transition">A. Fakta</button>
+                        <button onclick="checkQuizProduk('konsep')" class="px-3.5 py-1.5 text-xs font-bold bg-white border border-slate-300 rounded-xl hover:bg-indigo-50 hover:border-indigo-400 transition">B. Konsep</button>
+                        <button onclick="checkQuizProduk('hukum')" class="px-3.5 py-1.5 text-xs font-bold bg-white border border-slate-300 rounded-xl hover:bg-indigo-50 hover:border-indigo-400 transition">C. Hukum</button>
+                    </div>
+                    <div id="quiz-produk-feedback" class="text-xs font-bold hidden p-3 rounded-xl"></div>
+                </div>
+            </section>
+
+            <!-- SECTION 5: MATERI 3 - SAINS SEBAGAI PROSES -->
+            <section id="materi3" class="scroll-mt-20 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-6">
+                <div class="flex items-center gap-3">
+                    <div class="p-3 bg-teal-100 text-teal-600 rounded-2xl">
+                        <i class="fa-solid fa-diagram-project text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-extrabold text-slate-400 uppercase tracking-wider">Tahap 5</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Materi 3: Sains sebagai Proses (Keterampilan Ilmiah)</h2>
+                    </div>
+                </div>
+
+                <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                    Sains sebagai proses melibatkan <span class="font-bold text-teal-700">Keterampilan Proses Sains (KPS)</span>. Klik setiap tombol alur di bawah untuk melihat contoh penerapannya!
+                </p>
+
+                <!-- Process Interactive Flow Buttons -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="process-flow-nodes">
+                    <button onclick="showProcessDetail(1)" id="proc-btn-1" class="proc-btn p-3 bg-teal-600 text-white border border-teal-600 rounded-xl text-left transition font-bold text-xs flex flex-col justify-between h-20 shadow-sm">
+                        <span class="text-teal-200 text-lg">01</span>
+                        <span>Observasi</span>
+                    </button>
+                    <button onclick="showProcessDetail(2)" id="proc-btn-2" class="proc-btn p-3 bg-slate-50 hover:bg-teal-50 text-slate-700 border border-slate-200 rounded-xl text-left transition font-bold text-xs flex flex-col justify-between h-20">
+                        <span class="text-slate-400 text-lg">02</span>
+                        <span>Mengukur</span>
+                    </button>
+                    <button onclick="showProcessDetail(3)" id="proc-btn-3" class="proc-btn p-3 bg-slate-50 hover:bg-teal-50 text-slate-700 border border-slate-200 rounded-xl text-left transition font-bold text-xs flex flex-col justify-between h-20">
+                        <span class="text-slate-400 text-lg">03</span>
+                        <span>Klasifikasi</span>
+                    </button>
+                    <button onclick="showProcessDetail(4)" id="proc-btn-4" class="proc-btn p-3 bg-slate-50 hover:bg-teal-50 text-slate-700 border border-slate-200 rounded-xl text-left transition font-bold text-xs flex flex-col justify-between h-20">
+                        <span class="text-slate-400 text-lg">04</span>
+                        <span>Komunikasi</span>
+                    </button>
+                </div>
+
+                <div id="process-detail-box" class="p-5 bg-slate-900 text-white rounded-2xl space-y-2 border border-slate-700">
+                    <h4 id="process-title" class="font-bold text-emerald-400 text-sm sm:text-base">01. Observasi (Pengamatan)</h4>
+                    <p id="process-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Proses mengumpulkan informasi tentang objek/kejadian menggunakan 5 panca indra (penglihatan, pendengaran, penciuman, peraba, pengecap) atau bantuan instrumen ukur.
+                    </p>
+                    <div id="process-example" class="text-xs bg-slate-800 text-teal-300 p-3 rounded-lg border border-slate-700 font-mono">
+                        💡 Contoh: Mengamati bahwa daun tanaman terasa kasar dan terlihat bintik cokelat.
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 6: MATERI 4 - SAINS SEBAGAI SIKAP -->
+            <section id="materi4" class="scroll-mt-20 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-6">
+                <div class="flex items-center gap-3">
+                    <div class="p-3 bg-rose-100 text-rose-600 rounded-2xl">
+                        <i class="fa-solid fa-heart-pulse text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-extrabold text-slate-400 uppercase tracking-wider">Tahap 6</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Materi 4: Sikap Ilmiah Ilmuwan</h2>
+                    </div>
+                </div>
+
+                <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                    Menjadi ilmuwan bukan hanya tentang kecerdasan otak, melainkan kebiasaan integritas moral dan pemikiran ilmiah. Bandingkan perilakunya di bawah ini:
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-5 bg-emerald-50/90 border border-emerald-200 rounded-2xl space-y-3">
+                        <h4 class="font-bold text-emerald-900 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i> Sikap Ilmiah (Wajib Diteladani)
+                        </h4>
+                        <ul class="text-xs text-emerald-950 space-y-2.5 leading-relaxed">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-emerald-600 mt-0.5"></i>
+                                <span><strong>Jujur Terhadap Data:</strong> Mencatat hasil percobaan persis apa adanya, sekalipun berbeda dari dugaan awal.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-emerald-600 mt-0.5"></i>
+                                <span><strong>Objektif & Teliti:</strong> Mengambil keputusan berdasarkan bukti terukur, bukan asumsi/selera pribadi.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-emerald-600 mt-0.5"></i>
+                                <span><strong>Terbuka & Kritis:</strong> Bersedia mengoreksi pemikiran jika muncul fakta baru yang lebih valid.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="p-5 bg-rose-50/90 border border-rose-200 rounded-2xl space-y-3">
+                        <h4 class="font-bold text-rose-900 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-circle-xmark text-rose-600 text-lg"></i> Perilaku Tidak Ilmiah (Dilarang)
+                        </h4>
+                        <ul class="text-xs text-rose-950 space-y-2.5 leading-relaxed">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-xmark text-rose-600 mt-0.5"></i>
+                                <span><strong>Manipulasi Data:</strong> Mengubah angka eksperimen agar terlihat bagus/sesuai hipotesis.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-xmark text-rose-600 mt-0.5"></i>
+                                <span><strong>Subjektif / Bias:</strong> Hanya memilih data yang disukai dan mengabaikan fakta yang bertolak belakang.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-xmark text-rose-600 mt-0.5"></i>
+                                <span><strong>Mudah Percaya Hoaks:</strong> Menerima pernyataan ilmiah tanpa verifikasi bukti eksperimen.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 7: MATERI 5 - METODE ILMIAH -->
+            <section id="materi5" class="scroll-mt-20 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-6">
+                <div class="flex items-center gap-3">
+                    <div class="p-3 bg-brand-100 text-brand-600 rounded-2xl">
+                        <i class="fa-solid fa-microscope text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-extrabold text-slate-400 uppercase tracking-wider">Tahap 7</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Materi 5: Tahapan Metode Ilmiah</h2>
+                    </div>
+                </div>
+
+                <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                    <span class="font-bold text-brand-700">Metode Ilmiah</span> adalah alur kerja sistematis yang dipakai para ilmuwan untuk memecahkan masalah alam.
+                </p>
+
+                <!-- Case Study Stepper -->
+                <div class="p-5 bg-gradient-to-r from-slate-900 to-brand-950 text-white rounded-2xl space-y-3">
+                    <span class="text-[10px] font-bold bg-emerald-500 text-slate-950 px-3 py-1 rounded-full uppercase tracking-wider">
+                        Studi Kasus Pembelajaran Utama
+                    </span>
+                    <h3 class="font-extrabold text-base sm:text-lg text-emerald-300">
+                        "Pengaruh Intensitas Cahaya Terhadap Pertumbuhan Batang Kacang Hijau"
+                    </h3>
+                </div>
+
+                <!-- Step Timeline -->
+                <div class="space-y-6 relative border-l-2 border-brand-200 ml-4 pl-6">
+                    <!-- Step 1 -->
+                    <div class="relative">
+                        <div class="absolute -left-[35px] top-0 w-8 h-8 rounded-full bg-brand-600 text-white flex items-center justify-center text-xs font-bold shadow-md">1</div>
+                        <h4 class="font-bold text-slate-800 text-sm">Merumuskan Masalah</h4>
+                        <p class="text-xs text-slate-600 mt-1">Merumuskan pertanyaan spesifik dan terukur yang ingin dijawab.</p>
+                        <p class="text-xs text-brand-700 font-semibold mt-1 bg-brand-50 p-2 rounded-lg border border-brand-100">💡 Contoh: <em>"Bagaimanakah pengaruh intensitas cahaya matahari terhadap pertambahan tinggi batang kacang hijau?"</em></p>
+                        <div class="mt-2 bg-rose-50 border border-rose-200 p-2.5 rounded-xl text-[11px] text-rose-800">
+                            <strong>⚠️ Kesalahan Umum Siswa:</strong> Menulis masalah terlalu umum seperti <em>"Mengapa kacang hijau tumbuh?"</em> (Sulit diukur dalam eksperimen).
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="relative">
+                        <div class="absolute -left-[35px] top-0 w-8 h-8 rounded-full bg-brand-600 text-white flex items-center justify-center text-xs font-bold shadow-md">2</div>
+                        <h4 class="font-bold text-slate-800 text-sm">Studi Literatur / Pengumpulan Informasi</h4>
+                        <p class="text-xs text-slate-600 mt-1">Mencari referensi buku IPA tentang hormon auksin dan proses fotosintesis.</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="relative">
+                        <div class="absolute -left-[35px] top-0 w-8 h-8 rounded-full bg-brand-600 text-white flex items-center justify-center text-xs font-bold shadow-md">3</div>
+                        <h4 class="font-bold text-slate-800 text-sm">Menyusun Hipotesis</h4>
+                        <p class="text-xs text-slate-600 mt-1">Merumuskan dugaan sementara ilmiah yang dapat diuji.</p>
+                        <p class="text-xs text-brand-700 font-semibold mt-1 bg-brand-50 p-2 rounded-lg border border-brand-100">💡 Contoh: <em>"Jika tanaman diletakkan di tempat terang, maka laju pertambahan tinggi batangnya lebih lambat dibandingkan di tempat gelap karena pengaruh kerja hormon auksin."</em></p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="relative">
+                        <div class="absolute -left-[35px] top-0 w-8 h-8 rounded-full bg-brand-600 text-white flex items-center justify-center text-xs font-bold shadow-md">4</div>
+                        <h4 class="font-bold text-slate-800 text-sm">Merancang & Melakukan Eksperimen</h4>
+                        <p class="text-xs text-slate-600 mt-1">Menentukan variabel, menyiapkan alat bahan, dan mencatat hasil pengamatan secara berkala.</p>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="relative">
+                        <div class="absolute -left-[35px] top-0 w-8 h-8 rounded-full bg-brand-600 text-white flex items-center justify-center text-xs font-bold shadow-md">5</div>
+                        <h4 class="font-bold text-slate-800 text-sm">Menganalisis Data & Menarik Kesimpulan</h4>
+                        <p class="text-xs text-slate-600 mt-1">Membuat tabel/grafik data lalu membandingkannya dengan hipotesis awal.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 8: MATERI 6 - VARIABEL PENELITIAN -->
+            <section id="materi6" class="scroll-mt-20 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-6">
+                <div class="flex items-center gap-3">
+                    <div class="p-3 bg-emerald-100 text-emerald-600 rounded-2xl">
+                        <i class="fa-solid fa-sliders text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-extrabold text-slate-400 uppercase tracking-wider">Tahap 8</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Materi 6: Mengenal Variabel Penelitian</h2>
+                    </div>
+                </div>
+
+                <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                    <span class="font-bold text-emerald-700">Variabel</span> adalah faktor/kondisi yang dapat berubah dalam suatu eksperimen sains. Wajib dipahami 3 jenis variabel ini:
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="p-4 bg-blue-50 border border-blue-200 rounded-2xl space-y-2">
+                        <span class="text-[10px] font-bold text-blue-800 bg-blue-200 px-2 py-0.5 rounded-md uppercase">1. Variabel Bebas (Independen)</span>
+                        <h4 class="font-bold text-slate-800 text-sm">Faktor yang Sengaja Diubah</h4>
+                        <p class="text-xs text-slate-600">Sengaja dimanipulasi/dibuat berbeda oleh peneliti.</p>
+                        <p class="text-xs font-bold text-blue-900 bg-white p-2 rounded-lg border border-blue-100">💡 Pada Kacang Hijau: Intensitas Cahaya (Terang vs Gelap)</p>
+                    </div>
+
+                    <div class="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl space-y-2">
+                        <span class="text-[10px] font-bold text-emerald-800 bg-emerald-200 px-2 py-0.5 rounded-md uppercase">2. Variabel Terikat (Dependen)</span>
+                        <h4 class="font-bold text-slate-800 text-sm">Faktor yang Diukur / Diamati</h4>
+                        <p class="text-xs text-slate-600">Respon atau hasil akibat dari variabel bebas.</p>
+                        <p class="text-xs font-bold text-emerald-900 bg-white p-2 rounded-lg border border-emerald-100">💡 Pada Kacang Hijau: Tinggi Batang Tanaman (cm)</p>
+                    </div>
+
+                    <div class="p-4 bg-amber-50 border border-amber-200 rounded-2xl space-y-2">
+                        <span class="text-[10px] font-bold text-amber-800 bg-amber-200 px-2 py-0.5 rounded-md uppercase">3. Variabel Kontrol</span>
+                        <h4 class="font-bold text-slate-800 text-sm">Faktor yang Dijaga Sama</h4>
+                        <p class="text-xs text-slate-600">Diseramakan agar tidak mengacaukan penelitian.</p>
+                        <p class="text-xs font-bold text-amber-900 bg-white p-2 rounded-lg border border-amber-100">💡 Pada Kacang Hijau: Jenis biji, jenis tanah, volume penyiraman</p>
+                    </div>
+                </div>
+
+                <!-- Interactive Game Identifikasi Variabel -->
+                <div class="p-5 border border-emerald-200 rounded-2xl bg-emerald-50/50 space-y-4">
+                    <h4 class="font-bold text-emerald-900 text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-gamepad text-emerald-600"></i> Simulasi Interaktif: Tentukan Variabel!
+                    </h4>
+                    <p class="text-xs text-slate-700 leading-relaxed">
+                        <strong>Kasus Eksperimen:</strong> <em>"Siti ingin menguji apakah penambahan dosis pupuk Urea mempengaruhi banyaknya jumlah daun pada tanaman cabai."</em>
+                    </p>
+                    
+                    <div class="space-y-3 bg-white p-4 rounded-xl border border-emerald-100">
+                        <p class="text-xs font-bold text-slate-800">Manakah yang berperan sebagai <u>Variabel Terikat</u> dalam percobaan Siti?</p>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="checkVarGame('pupuk')" class="px-3 py-1.5 text-xs font-semibold bg-slate-100 hover:bg-emerald-100 border border-slate-300 rounded-lg transition">A. Dosis Pupuk Urea</button>
+                            <button onclick="checkVarGame('daun')" class="px-3 py-1.5 text-xs font-semibold bg-slate-100 hover:bg-emerald-100 border border-slate-300 rounded-lg transition">B. Jumlah Daun Cabai</button>
+                            <button onclick="checkVarGame('tanah')" class="px-3 py-1.5 text-xs font-semibold bg-slate-100 hover:bg-emerald-100 border border-slate-300 rounded-lg transition">C. Jenis Tanah Pot</button>
+                        </div>
+                        <p id="var-game-feedback" class="text-xs font-bold hidden p-2.5 rounded-lg"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 9: MATERI 7 - HIPOTESIS -->
+            <section id="materi7" class="scroll-mt-20 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-6">
+                <div class="flex items-center gap-3">
+                    <div class="p-3 bg-purple-100 text-purple-600 rounded-2xl">
+                        <i class="fa-solid fa-brain text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-extrabold text-slate-400 uppercase tracking-wider">Tahap 9</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Materi 7: Merumuskan Hipotesis</h2>
+                    </div>
+                </div>
+
+                <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                    <strong>Hipotesis</strong> adalah jawaban atau dugaan ilmiah sementara terhadap rumusan masalah. Hipotesis yang baik harus menghubungkan <u>Variabel Bebas</u> dan <u>Variabel Terikat</u>, serta bersifat <strong>dapat diuji (testable)</strong>.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl space-y-2">
+                        <h4 class="font-bold text-emerald-900 text-xs flex items-center gap-1.5">
+                            <i class="fa-solid fa-thumbs-up"></i> Contoh Hipotesis BAIK (Spesifik & Teruji)
+                        </h4>
+                        <p class="text-xs text-slate-700 italic leading-relaxed">
+                            "Jika suhu air penyeduh dinaikkan, maka waktu pelarutan gula pasir akan menjadi lebih cepat."
+                        </p>
+                    </div>
+
+                    <div class="p-4 bg-rose-50 border border-rose-200 rounded-2xl space-y-2">
+                        <h4 class="font-bold text-rose-900 text-xs flex items-center gap-1.5">
+                            <i class="fa-solid fa-thumbs-down"></i> Contoh Hipotesis BURUK (Kabur/Subjektif)
+                        </h4>
+                        <p class="text-xs text-slate-700 italic leading-relaxed">
+                            "Air hangat rasanya jauh lebih enak dan menyenangkan untuk menyeduh teh manis."
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 10: MATERI 8 - EKSPERIMEN & DATA -->
+            <section id="materi8" class="scroll-mt-20 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-6">
+                <div class="flex items-center gap-3">
+                    <div class="p-3 bg-cyan-100 text-cyan-600 rounded-2xl">
+                        <i class="fa-solid fa-vial-circle-check text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-extrabold text-slate-400 uppercase tracking-wider">Tahap 10</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Materi 8: Kelompok Eksperimen & Analisis Data</h2>
+                    </div>
+                </div>
+
+                <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                    Dalam perancangan eksperimen yang valid, objek penelitian dibagikan menjadi 2 kelompok utama:
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-2">
+                        <h4 class="font-bold text-slate-800 text-xs">A. Kelompok Eksperimen</h4>
+                        <p class="text-xs text-slate-600">Kelompok subjek yang diberi perlakuan variabel bebas (misal diletakkan di tempat gelap).</p>
+                    </div>
+                    <div class="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-2">
+                        <h4 class="font-bold text-slate-800 text-xs">B. Kelompok Kontrol</h4>
+                        <p class="text-xs text-slate-600">Kelompok pembanding tanpa perlakuan khusus / kondisi normal alami.</p>
+                    </div>
+                </div>
+
+                <!-- Sample Data Table -->
+                <div class="space-y-3">
+                    <h4 class="font-bold text-slate-800 text-xs sm:text-sm">Contoh Tabel Hasil Pengamatan Eksperimen Kacang Hijau (Tinggi Batang cm):</h4>
+                    <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                        <table class="w-full text-xs text-left text-slate-700">
+                            <thead class="bg-slate-100 text-slate-800 uppercase font-bold text-[10px]">
+                                <tr>
+                                    <th class="p-3">Perlakuan Pot</th>
+                                    <th class="p-3">Hari ke-1</th>
+                                    <th class="p-3">Hari ke-3</th>
+                                    <th class="p-3">Hari ke-7</th>
+                                    <th class="p-3">Ciri Fisik Batang</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 bg-white">
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 font-semibold text-brand-800">Tempat Terang (Kontrol)</td>
+                                    <td class="p-3">0,5 cm</td>
+                                    <td class="p-3">2,1 cm</td>
+                                    <td class="p-3 font-bold text-emerald-600">7,5 cm</td>
+                                    <td class="p-3">Hijau segar, tebal & kokoh</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 font-semibold text-purple-800">Tempat Gelap (Perlakuan)</td>
+                                    <td class="p-3">1,2 cm</td>
+                                    <td class="p-3">5,0 cm</td>
+                                    <td class="p-3 font-bold text-purple-600">18,2 cm</td>
+                                    <td class="p-3">Pucat kekuningan & layu (Etiolasi)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 11: KESELAMATAN KERJA LAB & PENGUKURAN -->
+            <section id="materi9" class="scroll-mt-20 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-6">
+                <div class="flex items-center gap-3">
+                    <div class="p-3 bg-amber-100 text-amber-600 rounded-2xl">
+                        <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-extrabold text-slate-400 uppercase tracking-wider">Tahap 11</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Materi 9: Pengukuran & Keselamatan Lab</h2>
+                    </div>
+                </div>
+
+                <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                    Pengukuran ilmiah memerlukan ketelitian instrumen (seperti neraca Ohaus, gelas ukur, jangka sorong) serta kesadaran keselamatan kerja di laboratorium IPA.
+                </p>
+
+                <!-- Lab Safety Cards Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="p-3 bg-rose-50 border border-rose-200 rounded-xl text-center space-y-1">
+                        <i class="fa-solid fa-fire text-rose-600 text-xl"></i>
+                        <h5 class="font-bold text-rose-900 text-xs">Mudah Terbakar</h5>
+                        <p class="text-[10px] text-slate-600">Jauhkan dari sumber api (contoh: Alkohol, Ether).</p>
+                    </div>
+                    <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-center space-y-1">
+                        <i class="fa-solid fa-skull text-amber-600 text-xl"></i>
+                        <h5 class="font-bold text-amber-900 text-xs">Berbahaya / Beracun</h5>
+                        <p class="text-[10px] text-slate-600">Jangan dihirup atau ditelan (contoh: Merkuri).</p>
+                    </div>
+                    <div class="p-3 bg-purple-50 border border-purple-200 rounded-xl text-center space-y-1">
+                        <i class="fa-solid fa-vial-virus text-purple-600 text-xl"></i>
+                        <h5 class="font-bold text-purple-900 text-xs">Korosif</h5>
+                        <p class="text-[10px] text-slate-600">Dapat merusak kulit (contoh: Asam Klorida HCl).</p>
+                    </div>
+                    <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-center space-y-1">
+                        <i class="fa-solid fa-glasses text-emerald-600 text-xl"></i>
+                        <h5 class="font-bold text-emerald-900 text-xs">Alat Pelindung</h5>
+                        <p class="text-[10px] text-slate-600">Gunakan jas lab, kacamata google & sarung tangan.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 12: PENERAPAN SEHARI-HARI -->
+            <section id="materi10" class="scroll-mt-20 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-6">
+                <div class="flex items-center gap-3">
+                    <div class="p-3 bg-emerald-100 text-emerald-600 rounded-2xl">
+                        <i class="fa-solid fa-house-laptop text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-extrabold text-slate-400 uppercase tracking-wider">Tahap 12</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Materi 10: Penerapan Metode Ilmiah Sehari-hari</h2>
+                    </div>
+                </div>
+
+                <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                    Metode ilmiah bukan cuma milik peneliti di laboratorium serba canggih! Kamu juga menerapkannya saat memecahkan masalah praktis sehari-hari:
+                </p>
+
+                <div class="p-5 bg-slate-900 text-white rounded-2xl space-y-3">
+                    <h4 class="font-bold text-emerald-400 text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-mobile-screen-button"></i> Kasus Praktis: Lampu HP Tiba-tiba Mati
+                    </h4>
+                    <ul class="text-xs text-slate-300 space-y-2 list-disc list-inside leading-relaxed">
+                        <li><strong>Observasi:</strong> Layar Smartphone mati mendadak saat ditekan tombol power.</li>
+                        <li><strong>Hipotesis:</strong> Baterai HP habis total.</li>
+                        <li><strong>Eksperimen:</strong> Hubungkan HP ke kabel charger selama 10 menit.</li>
+                        <li><strong>Kesimpulan:</strong> Jika layar indikator pengisian muncul, berarti hipotesis benar (baterai habis)!</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- SECTION 13: EVALUASI KUIS AKHIR (20 SOAL INTERAKTIF) -->
+            <section id="evaluasi" class="scroll-mt-20 bg-gradient-to-br from-slate-900 via-brand-950 to-slate-900 text-white rounded-3xl p-6 sm:p-10 shadow-xl space-y-6 border border-brand-800">
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="p-3 bg-amber-400 text-slate-950 rounded-2xl">
+                            <i class="fa-solid fa-award text-2xl"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-extrabold text-emerald-400 uppercase tracking-wider">Tahap Akhir Evaluasi</span>
+                            <h2 class="text-xl sm:text-2xl font-bold text-white">Evaluasi Pembelajaran Interaktif (20 Soal)</h2>
+                        </div>
+                    </div>
+                    <div class="bg-white/10 px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-200 border border-white/10">
+                        <i class="fa-solid fa-list-check text-emerald-400 mr-1"></i> Total: 20 Soal Pilihan Ganda
+                    </div>
+                </div>
+
+                <p class="text-slate-300 text-xs sm:text-sm">
+                    Uji sejauh mana pemahamanmu mengenai Hakikat Sains dan Metode Ilmiah. Pilihlah satu jawaban yang paling tepat untuk setiap pertanyaan berikut:
+                </p>
+
+                <!-- Quiz Container 20 Soal -->
+                <div id="quiz-container-20" class="space-y-6 bg-white/5 border border-white/10 p-4 sm:p-6 rounded-2xl">
+                    <!-- Dynamic rendering by JS or static form -->
+                </div>
+
+                <!-- Action Button & Results -->
+                <div class="space-y-4">
+                    <button id="btn-submit-eval" onclick="submit20Quiz()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold py-3.5 rounded-2xl transition shadow-lg text-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Submit Semua Jawaban & Hitung Skor</span>
+                    </button>
+                    
+                    <button id="btn-reset-eval" onclick="reset20Quiz()" class="hidden w-full bg-white/10 hover:bg-white/20 text-white font-bold py-3 rounded-2xl transition text-xs border border-white/20 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>Ulangi Kuis Evaluasi</span>
+                    </button>
+
+                    <div id="eval-score-summary" class="hidden p-6 rounded-2xl text-center space-y-3"></div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Interactive Script -->
+    <script>
+        // Data 20 Soal Evaluasi Hakikat Sains & Metode Ilmiah (Berbasis Kasus Sehari-hari)
+        const quizData20 = [
+            {
+                id: 1,
+                question: "Dina ingin gula pasir di gelas es teh manisnya cepat larut. Ia menyeduh gula dengan air panas terlebih dahulu sebelum menambahkan es batu. Jika Dina melakukan percobaan menguji kecepatan larut gula pada berbagai suhu air (dingin, hangat, panas), maka SUHU AIR dinamakan...",
+                options: ["Variabel Terikat", "Variabel Bebas (Independen)", "Variabel Kontrol", "Variabel Pengganggu"],
+                answer: 1,
+                explanation: "Suhu air adalah Variabel Bebas karena merupakan faktor yang sengaja dibedakan/diubah oleh Dina untuk melihat pengaruhnya terhadap kecepatan pelarutan gula."
+            },
+            {
+                id: 2,
+                question: "Andi mengamati bahwa roti tawar yang diletakkan di atas meja dapur yang lembap cepat berjamur dalam 3 hari, sedangkan roti di dalam kulkas masih bersih. Andi menduga: 'Suhu dingin di kulkas menghambat pertumbuhan jamur pada roti.' Pernyataan Andi tersebut merupakan...",
+                options: ["Kesimpulan Akhir", "Hasil Eksperimen", "Hipotesis (Dugaan Ilmiah Sementara)", "Hukum Sains"],
+                answer: 2,
+                explanation: "Dugaan awal Andi mengenai pengaruh suhu dingin kulkas terhadap jamur adalah Hipotesis, yaitu jawaban sementara yang masih perlu diuji lebih lanjut."
+            },
+            {
+                id: 3,
+                question: "Rian menguji waktu pengisian baterai HP. Ketika memakai charger 20 Watt, baterai penuh dalam 1 jam. Saat memakai charger 5 Watt, butuh waktu 3 jam. Dalam percobaan ini, WAKTU PENGISIAN BATERAI (1 jam vs 3 jam) dinamakan...",
+                options: ["Variabel Bebas", "Variabel Terikat (Dependen)", "Variabel Kontrol", "Variabel Bebas Kontrol"],
+                answer: 1,
+                explanation: "Waktu pengisian baterai adalah Variabel Terikat karena merupakan respon atau hasil yang diukur akibat perbedaan daya charger (variabel bebas)."
+            },
+            {
+                id: 4,
+                question: "Ibu menjemur dua kaus berbahan sama. Kaus A dibentangkan lebar di bawah terik matahari, Kaus B dilipat dua dan diletakkan di tempat teduh. Ibu ingin membuktikan pengaruh luas permukaan jemuran. Agar percobaan adil (fair), faktor yang WAJIB dijaga tetap sama (Variabel Kontrol) adalah...",
+                options: [
+                    "Luas pembentangan pakaian",
+                    "Lokasi tempat penjemuran",
+                    "Jenis bahan kaus dan tingkat kebasahan awal pakaian",
+                    "Waktu pakaian menjadi kering"
+                ],
+                answer: 2,
+                explanation: "Variabel Kontrol harus diseragamkan (jenis bahan dan kebasahan awal) agar perbedaan waktu kering murni disebabkan oleh perlakuan penjemuran, bukan karena perbedaan bahan."
+            },
+            {
+                id: 5,
+                question: "Ketika menekan sakelar, lampu kamar Budi tidak menyala. Budi menduga bohlam lampu putus. Budi kemudian mengambil bohlam baru dan memasangnya. Setelah sakelar ditekan, lampu menyala. Langkah Budi mengganti bohlam baru untuk menguji dugaannya merupakan tahap...",
+                options: ["Merumuskan Masalah", "Menyusun Hipotesis", "Melakukan Eksperimen / Pengujian", "Menarik Kesimpulan"],
+                answer: 2,
+                explanation: "Tindakan mengganti bohlam dan menyalakan sakelar adalah tindakan nyata menguji hipotesis (Melakukan Eksperimen)."
+            },
+            {
+                id: 6,
+                question: "Rani mendapati rantai sepeda yang sering terkena air hujan dan dibiarkan di luar rumah menjadi berkarat, sedangkan sepeda adiknya yang disimpan di garasi tidak berkarat. Rani mencatat data ini apa adanya sesuai kenyataan tanpa memanipulasi cerita. Sikap Rani mencerminkan...",
+                options: ["Subjektif dan Emosional", "Jujur dan Objektif terhadap Data", "Skeptis yang Ragu-ragu", "Ceroboh dan Terburu-buru"],
+                answer: 1,
+                explanation: "Mencatat fakta pengamatan sesuai kenyataan tanpa merekayasa adalah bentuk Sikap Ilmiah yang jujur dan objektif."
+            },
+            {
+                id: 7,
+                question: "Saat membeli susu kotak UHT, Aris membaca label: 'Susu UHT dipanaskan pada suhu 135°C selama 2 detik untuk membunuh bakteri patogen.' Pernyataan angka suhu 135°C dan waktu 2 detik hasil pengukuran nyata ini dalam hierarki produk sains tergolong...",
+                options: ["Fakta Sains", "Hipotesis", "Mitos Sains", "Teori Sains"],
+                answer: 0,
+                explanation: "Fakta Sains adalah kenyataan objektif hasil pengamatan/pengukuran nyata yang sudah terverifikasi (seperti angka suhu 135°C selama 2 detik)."
+            },
+            {
+                id: 8,
+                question: "Saat berkemah di puncak gunung, air mendidih pada suhu 96°C (bukan 100°C seperti di pantai) karena tekanan udara pegunungan lebih rendah. Keteraturan hubungan matematis antara tekanan udara dan titik didih air yang berlaku secara universal disebut...",
+                options: ["Hukum Sains", "Asumsi Sementara", "Fakta Acak", "Opini Peneliti"],
+                answer: 0,
+                explanation: "Hukum Sains menguraikan pola keteraturan fenomena alam (hubungan tekanan udara dan titik didih) yang konsisten dan dapat dirumuskan secara terukur."
+            },
+            {
+                id: 9,
+                question: "Helm sepeda motor dirancang dengan lapisan luar keras dan busa empuk di dalam. Pengetahuan mendalam ilmuwan yang menjelaskan secara ilmiah MENGAPA struktur busa empuk dapat meredam energi benturan saat kecelakaan dinamakan...",
+                options: ["Mitos", "Teori Ilmiah", "Fakta Singkat", "Variabel Bebas"],
+                answer: 1,
+                explanation: "Teori Ilmiah adalah kerangka penjelasan terlengkap dan teruji yang menerangkan 'MENGAPA' atau mekanisme di balik suatu fenomena fisik terjadi."
+            },
+            {
+                id: 10,
+                question: "Eko ingin mengetahui apakah menyiram tanaman cabai dengan air cucian beras membuat daun lebih hijau dibanding air keran biasa. Ia menyiram Pot A dengan air beras dan Pot B dengan air keran. Dalam percobaan Eko, JENIS AIR PENYIRAM bertindak sebagai...",
+                options: ["Variabel Terikat", "Variabel Bebas", "Variabel Kontrol", "Variabel Pengganggu"],
+                answer: 1,
+                explanation: "Jenis air penyiram adalah Variabel Bebas karena sengaja dibedakan oleh Eko untuk menguji dampaknya terhadap tanaman."
+            },
+            {
+                id: 11,
+                question: "Di botol cairan pembersih toilet rumah terdapat simbol gambar tetesan cairan yang mengikis permukaan benda dan tangan. Ibu meminta Doni memakai sarung tangan karet saat menggunakannya. Simbol tersebut menandakan bahaya cairan bersifat...",
+                options: ["Easily Flammable (Mudah Terbakar)", "Toxic (Beracun)", "Corrosive (Korosif)", "Explosive (Mudah Meledak)"],
+                answer: 2,
+                explanation: "Simbol Korosif menandakan bahan kimia keras yang dapat merusak/mengikis jaringan kulit dan logam."
+            },
+            {
+                id: 12,
+                question: "Siti mengukur suhu tubuh adiknya yang demam menggunakan termometer digital. Layar termometer menunjukkan angka 38,5°C. Keterampilan Proses Sains (KPS) yang dilakukan Siti saat membaca layar termometer dinamakan...",
+                options: ["Klasifikasi", "Mengukur (Measurement)", "Komunikasi", "Hipotesis"],
+                answer: 1,
+                explanation: "Mengukur adalah keterampilan membandingkan besaran dengan instrumen baku (termometer) untuk menghasilkan nilai kuantitatif yang akurat."
+            },
+            {
+                id: 13,
+                question: "Ibu meletakkan buah pisang matang di dekat buah alpukat mentah dalam wadah tertutup. Dua hari kemudian, alpukat mendadak cepat matang karena efek pemicu dari gas etilen alami pisang. Penjelasan gagasan umum yang menghubungkan fenomena pematangan ini dinamakan...",
+                options: ["Konsep / Prinsip Sains", "Variabel Terikat", "Kesalahan Pengamatan", "Hipotesis Palsu"],
+                answer: 0,
+                explanation: "Konsep/Prinsip Sains menghubungkan beberapa fenomena alam ke dalam satu aturan sebab-akibat yang rasional."
+            },
+            {
+                id: 14,
+                question: "Saat memasak tumis kangkung, Ibu mendapati jika garam dimasukkan terlalu awal, daun kangkung cepat layu dan berair. Ibu lalu bertanya: 'Bagaimanakah pengaruh waktu penambahan garam terhadap tingkat kelayuan daun kangkung?' Tahap metode ilmiah ini adalah...",
+                options: ["Merumuskan Masalah", "Menganalisis Data", "Menarik Kesimpulan", "Eksperimen"],
+                answer: 0,
+                explanation: "Merumuskan Masalah adalah menyusun pertanyaan spesifik yang ingin dijawab melalui percobaan ilmiah."
+            },
+            {
+                id: 15,
+                question: "Ban sepeda Doni yang diparkir di luar saat malam sangat dingin terasa lebih kempes dibanding siang hari karena udara di dalam ban menyusut. Pemahaman umum bahwa gas akan memuai saat panas dan menyusut saat dingin merupakan produk sains berupa...",
+                options: ["Konsep Sains", "Data Kualitatif", "Mitos Masyarakat", "Variabel Kontrol"],
+                answer: 0,
+                explanation: "Konsep Sains adalah abstraksi atau pemahaman umum yang menjelaskan sifat dasar materi (seperti pemuaian dan penyusutan gas)."
+            },
+            {
+                id: 16,
+                question: "Seorang siswa mencoba membuat ramuan pengusir nyamuk alami dengan memanaskan alkohol 70% dan minyak serai langsung di atas kompor gas tanpa alas air. Tindakan ini sangat BERBAHAYA di laboratorium/rumah karena...",
+                options: [
+                    "Alkohol bersifat korosif terhadap kompor",
+                    "Alkohol mudah terbakar (flammable) dan bisa memicu kobaran api jika berdekatan langsung dengan api kompor",
+                    "Minyak serai akan menjadi beracun jika kena panas",
+                    "Kompor gas akan meledak terkena minyak serai"
+                ],
+                answer: 1,
+                explanation: "Alkohol merupakan bahan yang sangat mudah terbakar (flammable), sehingga tidak boleh dipanaskan langsung di atas api terbuka."
+            },
+            {
+                id: 17,
+                question: "Budi mengukur bahwa 10 gram garam dapur larut dalam air es dalam waktu 45 detik, sedangkan 10 gram gula pasir butuh 120 detik. Data berupa angka '45 detik' dan '120 detik' dalam penelitian dinamakan...",
+                options: ["Data Kuantitatif", "Data Kualitatif", "Data Subjektif", "Data Mitos"],
+                answer: 0,
+                explanation: "Data Kuantitatif adalah data hasil pengukuran yang berupa angka-angka pasti dan terukur."
+            },
+            {
+                id: 18,
+                question: "Rina memperhatikan ikan mas di akuarium rumahnya mengapung di permukaan sambil membuka-tutup mulut lebih cepat ketika air akuarium belum diganti 2 minggu. Kesimpulan Rina bahwa 'Kadar oksigen yang berkurang dalam air keruh menyebabkan frekuensi bernapas ikan meningkat' dianggap valid karena...",
+                options: [
+                    "Sesuai dengan tebakan asal temannya",
+                    "Berdasarkan bukti pengamatan fakta objektif dan logika hubungan ilmiah yang tepat",
+                    "Karena Rina menyukai ikan mas tersebut",
+                    "Agar Rina dipuji guru IPA"
+                ],
+                answer: 1,
+                explanation: "Kesimpulan ilmiah yang valid wajib didasarkan pada fakta pengamatan objektif serta analisis hubungan sebab-akibat yang rasional."
+            },
+            {
+                id: 19,
+                question: "Tukang kayu memakai kacamata pelindung (goggles) dan masker saat memotong papan kayu agar serbuk kayu tidak mengenai mata dan masuk ke paru-paru. Tindakan ini merupakan penerapan prinsip keselamatan kerja yaitu...",
+                options: [
+                    "Penggunaan Alat Pelindung Diri (APD)",
+                    "Pencegahan Bahan Korosif",
+                    "Pengontrolan Variabel Bebas",
+                    "Penyusunan Hipotesis Kerja"
+                ],
+                answer: 0,
+                explanation: "Penggunaan APD (kacamata pelindung, masker, sarung tangan) bertujuan untuk melindungi diri dari risiko cedera saat bekerja dengan alat/bahan berisiko."
+            },
+            {
+                id: 20,
+                question: "Beredar berita di media sosial bahwa ramuan tanaman X dapat menyembuhkan semua penyakit dalam 1 jam tanpa perlu bukti medis. Sebagai siswa yang memiliki SIKAP ILMIAH, tindakan terbaik kamu adalah...",
+                options: [
+                    "Langsung membagikan berita tersebut ke semua grup WhatsApp keluarga",
+                    "Bersikap kritis, tidak langsung percaya, dan mencari verifikasi data hasil penelitian ilmiah teruji",
+                    "Membeli ramuan tersebut dalam jumlah banyak untuk dijual kembali",
+                    "Marah-marah di kolom komentar sosial media"
+                ],
+                answer: 1,
+                explanation: "Sikap ilmiah menuntut kita untuk berpikir kritis, tidak mudah terpengaruh hoaks, serta memverifikasi bukti/data ilmiah sebelum mempercayai suatu klaim."
+            }
+        ];
+
+        // Render 20 Questions dynamically
+        function renderQuiz20() {
+            const container = document.getElementById('quiz-container-20');
+            if (!container) return;
+
+            let html = '';
+            quizData20.forEach((q, idx) => {
+                html += `
+                <div class="space-y-3 pb-5 ${idx > 0 ? 'border-t border-white/10 pt-5' : ''}" id="q-block-${q.id}">
+                    <div class="flex items-start justify-between gap-2">
+                        <p class="font-bold text-xs sm:text-sm text-amber-300 leading-relaxed">
+                            <span class="bg-amber-400/20 text-amber-300 px-2 py-0.5 rounded text-[11px] font-extrabold mr-1 border border-amber-400/30">Soal ${q.id}</span>
+                            ${q.question}
+                        </p>
+                    </div>
+                    <div class="space-y-2 text-xs">
+                `;
+
+                q.options.forEach((opt, optIdx) => {
+                    const letters = ['A', 'B', 'C', 'D'];
+                    html += `
+                        <label class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 cursor-pointer transition text-slate-200" id="label-q${q.id}-opt${optIdx}">
+                            <input type="radio" name="q${q.id}" value="${optIdx}" class="accent-emerald-400 w-4 h-4">
+                            <span><strong class="text-emerald-400">${letters[optIdx]}.</strong> ${opt}</span>
+                        </label>
+                    `;
+                });
+
+                html += `
+                    </div>
+                    <div id="explain-q${q.id}" class="hidden text-xs p-3 rounded-xl leading-relaxed"></div>
+                </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // Submit and evaluate score out of 100
+        function submit20Quiz() {
+            let score = 0;
+            let answeredCount = 0;
+
+            quizData20.forEach(q => {
+                const selected = document.querySelector(`input[name="q${q.id}"]:checked`);
+                const explainBox = document.getElementById(`explain-q${q.id}`);
+
+                if (selected) {
+                    answeredCount++;
+                    const userVal = parseInt(selected.value);
+                    if (userVal === q.answer) {
+                        score += 5; // 20 questions * 5 points = 100
+                        if (explainBox) {
+                            explainBox.className = "text-xs p-3.5 rounded-xl leading-relaxed bg-emerald-950/80 border border-emerald-500/40 text-emerald-200 mt-2";
+                            explainBox.innerHTML = `✅ <strong>Jawaban Kamu Benar!</strong><br>${q.explanation}`;
+                            explainBox.classList.remove('hidden');
+                        }
+                    } else {
+                        if (explainBox) {
+                            const letters = ['A', 'B', 'C', 'D'];
+                            explainBox.className = "text-xs p-3.5 rounded-xl leading-relaxed bg-rose-950/80 border border-rose-500/40 text-rose-200 mt-2";
+                            explainBox.innerHTML = `❌ <strong>Jawaban Kurang Tepat.</strong> Jawaban benar adalah <strong>${letters[q.answer]}. ${q.options[q.answer]}</strong>.<br>${q.explanation}`;
+                            explainBox.classList.remove('hidden');
+                        }
+                    }
+                } else {
+                    if (explainBox) {
+                        const letters = ['A', 'B', 'C', 'D'];
+                        explainBox.className = "text-xs p-3.5 rounded-xl leading-relaxed bg-amber-950/80 border border-amber-500/40 text-amber-200 mt-2";
+                        explainBox.innerHTML = `⚠️ <strong>Soal Belum Dijawab.</strong> Jawaban yang benar adalah <strong>${letters[q.answer]}. ${q.options[q.answer]}</strong>.<br>${q.explanation}`;
+                        explainBox.classList.remove('hidden');
+                    }
+                }
+            });
+
+            if (answeredCount < quizData20.length) {
+                if (!confirm(`Kamu baru menjawab ${answeredCount} dari 20 soal. Yakin ingin mengumpulkan skor sekarang?`)) {
+                    return;
+                }
+            }
+
+            // Show Summary
+            const summaryBox = document.getElementById('eval-score-summary');
+            const submitBtn = document.getElementById('btn-submit-eval');
+            const resetBtn = document.getElementById('btn-reset-eval');
+
+            if (summaryBox) {
+                summaryBox.classList.remove('hidden');
+                let badgeColor = "bg-emerald-500 text-slate-950";
+                let titleText = "🎉 Luar Biasa! Pemahaman Ilmiahmu Sangat Tinggi!";
+                
+                if (score < 75) {
+                    badgeColor = "bg-amber-400 text-slate-950";
+                    titleText = "👍 Pembelajaran Bagus! Tetap Semangat Membaca Ulang Modul!";
+                }
+
+                summaryBox.className = `p-6 rounded-2xl text-center space-y-3 ${badgeColor} shadow-xl border border-white/20`;
+                summaryBox.innerHTML = `
+                    <div class="text-3xl font-extrabold">${score} / 100</div>
+                    <h3 class="font-bold text-base sm:text-lg">${titleText}</h3>
+                    <p class="text-xs sm:text-sm font-medium opacity-90">
+                        Kamu telah menyelesaikan seluruh 20 Soal Evaluasi Hakikat Sains & Metode Ilmiah. Scroll ke atas untuk melihat kunci jawaban serta penjelasan lengkap tiap soal.
+                    </p>
+                `;
+            }
+
+            if (resetBtn) resetBtn.classList.remove('hidden');
+        }
+
+        // Reset Quiz
+        function reset20Quiz() {
+            quizData20.forEach(q => {
+                const inputs = document.querySelectorAll(`input[name="q${q.id}"]`);
+                inputs.forEach(input => input.checked = false);
+                const explainBox = document.getElementById(`explain-q${q.id}`);
+                if (explainBox) explainBox.classList.add('hidden');
+            });
+
+            const summaryBox = document.getElementById('eval-score-summary');
+            if (summaryBox) summaryBox.classList.add('hidden');
+
+            const resetBtn = document.getElementById('btn-reset-eval');
+            if (resetBtn) resetBtn.classList.add('hidden');
+
+            window.location.hash = "#evaluasi";
+        }
+
+        // Toggle Answer Function for Apersepsi
+        function toggleAnswer(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.classList.toggle('hidden');
+            }
+        }
+
+        // Toggle Mobile Menu Drawer
+        function toggleMobileMenu() {
+            const drawer = document.getElementById('mobile-drawer');
+            if (drawer) drawer.classList.toggle('hidden');
+        }
+
+        // Copy Links to Mobile Menu & Init Quiz on DOM Load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderQuiz20();
+            
+            const desktopMenu = document.getElementById('desktop-sidebar-menu');
+            const mobileMenu = document.getElementById('mobile-sidebar-menu');
+            if (desktopMenu && mobileMenu) {
+                mobileMenu.innerHTML = desktopMenu.innerHTML;
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        toggleMobileMenu();
+                    });
+                });
+            }
+        });
+
+        // Progress Scroll Tracking
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            const progressBar = document.getElementById("progress-bar");
+            const progressText = document.getElementById("progress-text");
+            if (progressBar && progressText) {
+                const rounded = Math.min(100, Math.max(0, Math.round(scrolled)));
+                progressBar.style.width = rounded + "%";
+                progressText.innerText = rounded + "% Selesai";
+            }
+        });
+
+        // Interactive Quiz Produk Sains
+        function checkQuizProduk(type) {
+            const feedback = document.getElementById('quiz-produk-feedback');
+            if (!feedback) return;
+            feedback.classList.remove('hidden');
+            if (type === 'fakta') {
+                feedback.className = "text-xs font-bold text-emerald-800 bg-emerald-100 p-3 rounded-xl border border-emerald-200 mt-2";
+                feedback.innerHTML = "🎉 <strong>Benar! (100%)</strong> Angka massa jenis aluminium 2,7 g/cm³ adalah <u>FAKTA</u> hasil pengukuran teruji yang objektif.";
+            } else {
+                feedback.className = "text-xs font-bold text-rose-800 bg-rose-100 p-3 rounded-xl border border-rose-200 mt-2";
+                feedback.innerHTML = "❌ <strong>Kurang tepat.</strong> Nilai spesifik pengukuran tersebut merupakan <u>Fakta Sains</u>.";
+            }
+        }
+
+        // Process Detail Viewer Data
+        const processData = {
+            1: { 
+                title: "01. Observasi (Pengamatan)", 
+                desc: "Menggunakan 5 indra atau alat ukur untuk mengumpulkan informasi awal fenomena alam.",
+                example: "💡 Contoh: Melihat bahwa daun tanaman di dalam kamar terlihat pucat dan kekuningan."
+            },
+            2: { 
+                title: "02. Mengukur (Measurement)", 
+                desc: "Membandingkan besaran dengan satuan standar yang akurat dan teliti.",
+                example: "💡 Contoh: Mengukur tinggi batang kacang hijau menggunakan penggaris (18,2 cm)."
+            },
+            3: { 
+                title: "03. Klasifikasi (Pengelompokan)", 
+                desc: "Mengelompokkan objek atau data berdasarkan persamaan atau perbedaan sifat.",
+                example: "💡 Contoh: Membagi sampel menjadi kelompok tempat terang vs tempat gelap."
+            },
+            4: { 
+                title: "04. Komunikasi Ilmiah", 
+                desc: "Menyampaikan data hasil eksperimen dalam bentuk tabel, grafik, atau laporan ilmiah.",
+                example: "💡 Contoh: Presentasi grafik pertumbuhan kacang hijau di depan kelas."
+            }
+        };
+
+        function showProcessDetail(step) {
+            const titleEl = document.getElementById('process-title');
+            const descEl = document.getElementById('process-desc');
+            const exEl = document.getElementById('process-example');
+
+            for (let i = 1; i <= 4; i++) {
+                const btn = document.getElementById(`proc-btn-${i}`);
+                if (btn) {
+                    if (i === step) {
+                        btn.className = "proc-btn p-3 bg-teal-600 text-white border border-teal-600 rounded-xl text-left transition font-bold text-xs flex flex-col justify-between h-20 shadow-sm";
+                    } else {
+                        btn.className = "proc-btn p-3 bg-slate-50 hover:bg-teal-50 text-slate-700 border border-slate-200 rounded-xl text-left transition font-bold text-xs flex flex-col justify-between h-20";
+                    }
+                }
+            }
+
+            if (titleEl && descEl && exEl && processData[step]) {
+                titleEl.innerText = processData[step].title;
+                descEl.innerText = processData[step].desc;
+                exEl.innerText = processData[step].example;
+            }
+        }
+
+        // Variable Game Check
+        function checkVarGame(ans) {
+            const fb = document.getElementById('var-game-feedback');
+            if (!fb) return;
+            fb.classList.remove('hidden');
+            if (ans === 'daun') {
+                fb.className = "text-xs font-bold text-emerald-800 bg-emerald-100 p-3 rounded-xl border border-emerald-200 mt-2";
+                fb.innerHTML = "🎯 <strong>Hebat, Tepat Sekali!</strong> Jumlah daun cabai adalah <u>Variabel Terikat</u> (hasil respon yang diukur).";
+            } else if (ans === 'pupuk') {
+                fb.className = "text-xs font-bold text-rose-800 bg-rose-100 p-3 rounded-xl border border-rose-200 mt-2";
+                fb.innerHTML = "❌ Dosis pupuk adalah <u>Variabel Bebas</u> (faktor yang sengaja diubah).";
+            } else {
+                fb.className = "text-xs font-bold text-amber-800 bg-amber-100 p-3 rounded-xl border border-amber-200 mt-2";
+                fb.innerHTML = "❌ Jenis tanah pot adalah <u>Variabel Kontrol</u> (faktor yang dijaga seragam).";
+            }
+        }
+    </script>
+</body>
+</html>
